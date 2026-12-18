@@ -2,10 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Menu, MenuFermo } from "@/components/Menu";
-import { modalitaDemo, solaLettura } from "@/lib/modalita";
-
-/** Ogni pagina e ogni azione finisce in millisecondi: oltre, su Vercel, si interrompe. */
-export const maxDuration = 30;
+import { modalitaDemo } from "@/lib/modalita";
 
 /**
  * La cornice di tutte le pagine. È statica: al clic su una voce compare subito la
@@ -18,9 +15,7 @@ export default function LayoutApp({ children }: LayoutProps<"/">) {
         <div className="testata-dentro">
           <Link href="/" className="marchio">
             Hosting
-            {modalitaDemo() ? (
-              <span className="segno-demo">{solaLettura() ? "demo in sola lettura" : "demo"}</span>
-            ) : null}
+            {modalitaDemo() ? <span className="segno-demo">demo</span> : null}
           </Link>
           <Suspense fallback={<MenuFermo />}>
             <Menu />

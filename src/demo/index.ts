@@ -10,7 +10,6 @@ import type { Db } from "@/db/connessione";
 import * as schema from "@/db/schema";
 import { oggiIso } from "@/lib/date";
 import type { FonteFic } from "@/lib/fic/fonte";
-import { solaLettura } from "@/lib/modalita";
 
 import { fonteFinta } from "./fonte";
 import { semina } from "./semina";
@@ -21,37 +20,26 @@ import { semina } from "./semina";
  */
 
 export interface Demo {
-  /** Il giorno da cui sono contate tutte le date. */
-  giorno: string;
   db: Db;
   fonte: FonteFic;
 }
 
-export async function creaDemo(oggi: string, { bloccata }: { bloccata: boolean }): Promise<Demo> {
+export async function creaDemo(oggi: string): Promise<Demo> {
   const client = new PGlite();
   const db = drizzle({ client, schema, casing: "snake_case" });
   await migrate(db, { migrationsFolder: join(process.cwd(), "drizzle") });
   await semina(db as unknown as Db, fonteFinta(oggi, { conNovita: false }), oggi);
-  // Da qui in poi è Postgres a rifiutare le scritture: vale per tutte le azioni, anche
-  // per una scritta domani che si dimenticasse di controllare.
-  if (bloccata) await client.exec("set default_transaction_read_only = on");
-  return { giorno: oggi, db: db as unknown as Db, fonte: fonteFinta(oggi, { conNovita: true }) };
+  return { db: db as unknown as Db, fonte: fonteFinta(oggi, { conNovita: true }) };
 }
 
 // In globalThis perché Next carica questo modulo più volte (pagine, azioni, ricarica in sviluppo).
 const globale = globalThis as typeof globalThis & { demo?: Demo; demoInArrivo?: Promise<void> };
 
-/**
- * Crea la demo alla prima richiesta. In sola lettura nessuno ci ha scritto niente:
- * quando cambia il giorno si rifà, così le scadenze restano quelle giuste anche in un
- * processo acceso da settimane.
- */
+/** Crea la demo alla prima richiesta, con le date contate da oggi. Si riparte da capo riavviando. */
 export async function preparaDemo(): Promise<void> {
-  const oggi = oggiIso();
-  const bloccata = solaLettura();
-  if (globale.demo && (globale.demo.giorno === oggi || !bloccata)) return;
+  if (globale.demo) return;
   // Le richieste che arrivano insieme aspettano la stessa.
-  globale.demoInArrivo ??= creaDemo(oggi, { bloccata })
+  globale.demoInArrivo ??= creaDemo(oggiIso())
     .then((nuova) => void (globale.demo = nuova))
     .finally(() => (globale.demoInArrivo = undefined));
   await globale.demoInArrivo;

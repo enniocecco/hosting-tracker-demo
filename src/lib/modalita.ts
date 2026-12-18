@@ -1,16 +1,9 @@
 /**
- * Senza DATABASE_URL l'app si arrangia: database in memoria, dati inventati, nessun
- * login. È una condizione sola per tutte e tre le cose, così non può esistere un
- * database vero con la porta aperta.
+ * La demo: database in memoria, dati inventati, nessun login. C'è solo in sviluppo
+ * (`npm run dev`) e solo senza DATABASE_URL, così un database vero non resta mai con la
+ * porta aperta. Un server vero a cui manca la variabile non la accende: accetterebbe
+ * dati che al primo riavvio sparirebbero.
  */
 export function modalitaDemo(): boolean {
-  return !process.env.DATABASE_URL;
-}
-
-/**
- * La demo si può modificare solo in sviluppo, dove chi la usa è da solo. In una build
- * di produzione la vedono tutti: nessuno deve poterla cambiare agli altri.
- */
-export function solaLettura(): boolean {
-  return modalitaDemo() && process.env.NODE_ENV === "production";
+  return !process.env.DATABASE_URL && process.env.NODE_ENV !== "production";
 }

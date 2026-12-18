@@ -9,13 +9,10 @@ function codicePostgres(errore: unknown): string | null {
   return null;
 }
 
-const PER_CODICE: Record<string, string> = {
-  "23505": "Esiste già una voce con questi dati.",
-  "25006": "Demo in sola lettura: online puoi guardare tutto, ma non salvare.",
-};
+const DOPPIONE = "23505";
 
 /** Il messaggio da mostrare se l'errore è uno di quelli previsti; `null` se è un guasto. */
 export function messaggioPrevisto(errore: unknown): string | null {
   if (errore instanceof ErroreCampo) return errore.message;
-  return PER_CODICE[codicePostgres(errore) ?? ""] ?? null;
+  return codicePostgres(errore) === DOPPIONE ? "Esiste già una voce con questi dati." : null;
 }

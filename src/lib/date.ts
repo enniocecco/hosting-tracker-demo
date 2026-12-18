@@ -7,7 +7,7 @@ import type { Ciclo } from "@/db/schema";
 
 const FORMATO_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Oggi a Roma, anche se il server di Vercel lavora in UTC. */
+/** Oggi a Roma, anche se il server lavora in UTC. */
 export function oggiIso(adesso: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Rome",

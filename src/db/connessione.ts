@@ -10,7 +10,7 @@ import * as schema from "./schema";
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 /**
- * Su Neon le query passano via HTTP, che su Vercel non tiene connessioni aperte;
+ * Su Neon le query passano via HTTP, senza connessioni da tenere aperte;
  * un Postgres qualsiasi (quello locale per lo sviluppo) passa da `pg`.
  */
 export function crea(url: string | undefined): Db {

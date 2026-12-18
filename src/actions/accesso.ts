@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { apriSessione, chiudiSessione } from "@/lib/auth";
 import { passwordGiusta } from "@/lib/password";
-import { modalitaDemo } from "@/lib/modalita";
 import { chiBussa, contaTentativo, dimenticaTentativi } from "@/lib/tentativi";
 
 export interface StatoAccesso {
@@ -20,13 +19,11 @@ function destinazioneSicura(valore: FormDataEntryValue | null): string {
 }
 
 export async function accedi(_prima: StatoAccesso, dati: FormData): Promise<StatoAccesso> {
-  // Nella demo non c'è niente da proteggere, e calcolare impronte a richiesta costa.
-  if (modalitaDemo()) redirect("/");
-
   const password = String(dati.get("password") ?? "");
   if (!password) return { errore: "Scrivi la password." };
 
-  // Su Vercel questa intestazione la scrive Vercel: chi bussa non può cambiarla.
+  // La deve scrivere il proxy davanti all'app. Se manca, chi bussa può inventarla: resta
+  // il tetto sui tentativi di tutti insieme.
   const chi = chiBussa((await headers()).get("x-forwarded-for"));
   let attesa: number;
   try {

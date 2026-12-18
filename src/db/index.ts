@@ -8,7 +8,7 @@ import { crea, type Db } from "./connessione";
 let vero: Db | null = null;
 
 /**
- * Il database, scelto al primo utilizzo: quello vero o, senza DATABASE_URL, la demo.
+ * Il database, scelto al primo utilizzo: quello vero o la demo (vedi `modalitaDemo`).
  *
  * È pigro perché `next build` importa i moduli anche senza variabili d'ambiente:
  * creare il client subito farebbe fallire la build invece della singola query.

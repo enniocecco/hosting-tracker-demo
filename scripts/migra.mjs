@@ -3,8 +3,8 @@
  *
  *   npm run db:migrate
  *
- * Su Vercel gira prima della build (vedi vercel.json): senza DATABASE_URL, cioè nella
- * demo, non fa niente.
+ * È pensato per girare da solo prima di ogni pubblicazione. Senza DATABASE_URL non fa
+ * niente: la demo le applica da sé.
  *
  * Tutte le migrazioni mancanti passano in una sola transazione: se una fallisce,
  * il database resta com'era. Per non perdere dati rifiuta le migrazioni che

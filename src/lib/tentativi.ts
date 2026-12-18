@@ -6,7 +6,7 @@ import { tentativiAccesso } from "@/db/schema";
 /*
  * Freno a chi prova a indovinare la password.
  *
- * Il conto sta nel database, così vale per tutte le istanze di Vercel e non si
+ * Il conto sta nel database, così vale per tutte le istanze dell'app e non si
  * azzera a ogni riavvio. Cinque tentativi per indirizzo ogni quarto d'ora, e un
  * tetto per tutti insieme contro chi prova da tanti indirizzi.
  */

@@ -3,15 +3,11 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 
 import { messaggioPrevisto } from "@/lib/errori";
-import { solaLettura } from "@/lib/modalita";
 import { ErroreCampo } from "@/lib/moduli";
 
-/**
- * Dopo ogni modifica: via le pagine già pronte, che mostrerebbero dati vecchi. In sola
- * lettura non cambia niente, e svuotare la cache sarebbe solo lavoro regalato a chiunque.
- */
+/** Dopo ogni modifica: via le pagine già pronte, che mostrerebbero dati vecchi. */
 export function aggiornaPagine(): void {
-  if (!solaLettura()) revalidatePath("/", "layout");
+  revalidatePath("/", "layout");
 }
 
 /** Un errore previsto diventa il suo messaggio; un guasto va nei log e resta generico. */
