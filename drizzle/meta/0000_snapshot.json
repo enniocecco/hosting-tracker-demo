@@ -1,0 +1,1251 @@
+{
+  "id": "2cf6fd4f-7d52-4a66-a1e0-572db6404bbd",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.clienti": {
+      "name": "clienti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partita_iva": {
+          "name": "partita_iva",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "codice_fiscale": {
+          "name": "codice_fiscale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "referente": {
+          "name": "referente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "indirizzo": {
+          "name": "indirizzo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fic_id": {
+          "name": "fic_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "da_verificare": {
+          "name": "da_verificare",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "creato": {
+          "name": "creato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "clienti_fic_id": {
+          "name": "clienti_fic_id",
+          "columns": [
+            {
+              "expression": "fic_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "clienti_nome": {
+          "name": "clienti_nome",
+          "columns": [
+            {
+              "expression": "nome",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fatture": {
+      "name": "fatture",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fic_id": {
+          "name": "fic_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero": {
+          "name": "numero",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data": {
+          "name": "data",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fic_cliente_id": {
+          "name": "fic_cliente_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nome_cliente": {
+          "name": "nome_cliente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "totale_netto_centesimi": {
+          "name": "totale_netto_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "totale_lordo_centesimi": {
+          "name": "totale_lordo_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "incassata": {
+          "name": "incassata",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "data_incasso": {
+          "name": "data_incasso",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato": {
+          "name": "creato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "fatture_fic_id": {
+          "name": "fatture_fic_id",
+          "columns": [
+            {
+              "expression": "fic_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "fatture_cliente": {
+          "name": "fatture_cliente",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "fatture_data": {
+          "name": "fatture_data",
+          "columns": [
+            {
+              "expression": "data",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "fatture_cliente_id_clienti_id_fk": {
+          "name": "fatture_cliente_id_clienti_id_fk",
+          "tableFrom": "fatture",
+          "tableTo": "clienti",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fornitori": {
+      "name": "fornitori",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pannello": {
+          "name": "pannello",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voce_1password": {
+          "name": "voce_1password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato": {
+          "name": "creato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "fornitori_nome": {
+          "name": "fornitori_nome",
+          "columns": [
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.importazioni": {
+      "name": "importazioni",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "iniziata": {
+          "name": "iniziata",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "finita": {
+          "name": "finita",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "esito": {
+          "name": "esito",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "conteggi": {
+          "name": "conteggi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.righe_fattura": {
+      "name": "righe_fattura",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fattura_id": {
+          "name": "fattura_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "posizione": {
+          "name": "posizione",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descrizione": {
+          "name": "descrizione",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "quantita": {
+          "name": "quantita",
+          "type": "numeric(12, 3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "prezzo_unitario_centesimi": {
+          "name": "prezzo_unitario_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "importo_netto_centesimi": {
+          "name": "importo_netto_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "servizio_id": {
+          "name": "servizio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato": {
+          "name": "creato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "righe_fattura_posizione": {
+          "name": "righe_fattura_posizione",
+          "columns": [
+            {
+              "expression": "fattura_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "posizione",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "righe_fattura_servizio": {
+          "name": "righe_fattura_servizio",
+          "columns": [
+            {
+              "expression": "servizio_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "righe_fattura_fattura_id_fatture_id_fk": {
+          "name": "righe_fattura_fattura_id_fatture_id_fk",
+          "tableFrom": "righe_fattura",
+          "tableTo": "fatture",
+          "columnsFrom": [
+            "fattura_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "righe_fattura_servizio_id_servizi_id_fk": {
+          "name": "righe_fattura_servizio_id_servizi_id_fk",
+          "tableFrom": "righe_fattura",
+          "tableTo": "servizi",
+          "columnsFrom": [
+            "servizio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.scarti": {
+      "name": "scarti",
+      "schema": "",
+      "columns": {
+        "chiave": {
+          "name": "chiave",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "quando": {
+          "name": "quando",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.server": {
+      "name": "server",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fornitore_id": {
+          "name": "fornitore_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_server",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'vps'"
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_server",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'attivo'"
+        },
+        "ip": {
+          "name": "ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hostname": {
+          "name": "hostname",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "datacenter": {
+          "name": "datacenter",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sistema": {
+          "name": "sistema",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pannello": {
+          "name": "pannello",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voce_1password": {
+          "name": "voce_1password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disco_gb": {
+          "name": "disco_gb",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "costo_centesimi": {
+          "name": "costo_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "costo_ciclo": {
+          "name": "costo_ciclo",
+          "type": "ciclo",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prossimo_rinnovo": {
+          "name": "prossimo_rinnovo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rinnovo_automatico": {
+          "name": "rinnovo_automatico",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "dismissione": {
+          "name": "dismissione",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'manuale'"
+        },
+        "da_verificare": {
+          "name": "da_verificare",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato": {
+          "name": "creato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "server_ip": {
+          "name": "server_ip",
+          "columns": [
+            {
+              "expression": "ip",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "server_fornitore_id_fornitori_id_fk": {
+          "name": "server_fornitore_id_fornitori_id_fk",
+          "tableFrom": "server",
+          "tableTo": "fornitori",
+          "columnsFrom": [
+            "fornitore_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "server_cliente_id_clienti_id_fk": {
+          "name": "server_cliente_id_clienti_id_fk",
+          "tableFrom": "server",
+          "tableTo": "clienti",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.servizi": {
+      "name": "servizi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_servizio",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fornitore_id": {
+          "name": "fornitore_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "server_id": {
+          "name": "server_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voce_1password": {
+          "name": "voce_1password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "registrar_id": {
+          "name": "registrar_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nameserver": {
+          "name": "nameserver",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dns_presso": {
+          "name": "dns_presso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ip_sito": {
+          "name": "ip_sito",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mx": {
+          "name": "mx",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "posta_presso": {
+          "name": "posta_presso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utente_server": {
+          "name": "utente_server",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "spazio_usato_mb": {
+          "name": "spazio_usato_mb",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "quota_mb": {
+          "name": "quota_mb",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "php": {
+          "name": "php",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cms": {
+          "name": "cms",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cms_versione": {
+          "name": "cms_versione",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "database_n": {
+          "name": "database_n",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "caselle": {
+          "name": "caselle",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "costo_centesimi": {
+          "name": "costo_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "costo_ciclo": {
+          "name": "costo_ciclo",
+          "type": "ciclo",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prezzo_centesimi": {
+          "name": "prezzo_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prezzo_ciclo": {
+          "name": "prezzo_ciclo",
+          "type": "ciclo",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data_inizio": {
+          "name": "data_inizio",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prossimo_rinnovo": {
+          "name": "prossimo_rinnovo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_servizio",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'attivo'"
+        },
+        "rinnovo_automatico": {
+          "name": "rinnovo_automatico",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'manuale'"
+        },
+        "da_verificare": {
+          "name": "da_verificare",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "chiave_import": {
+          "name": "chiave_import",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato": {
+          "name": "creato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "servizi_chiave_import": {
+          "name": "servizi_chiave_import",
+          "columns": [
+            {
+              "expression": "chiave_import",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "servizi_cliente": {
+          "name": "servizi_cliente",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "servizi_server": {
+          "name": "servizi_server",
+          "columns": [
+            {
+              "expression": "server_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "servizi_rinnovo": {
+          "name": "servizi_rinnovo",
+          "columns": [
+            {
+              "expression": "prossimo_rinnovo",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "servizi_cliente_id_clienti_id_fk": {
+          "name": "servizi_cliente_id_clienti_id_fk",
+          "tableFrom": "servizi",
+          "tableTo": "clienti",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "servizi_fornitore_id_fornitori_id_fk": {
+          "name": "servizi_fornitore_id_fornitori_id_fk",
+          "tableFrom": "servizi",
+          "tableTo": "fornitori",
+          "columnsFrom": [
+            "fornitore_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "servizi_server_id_server_id_fk": {
+          "name": "servizi_server_id_server_id_fk",
+          "tableFrom": "servizi",
+          "tableTo": "server",
+          "columnsFrom": [
+            "server_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "servizi_registrar_id_fornitori_id_fk": {
+          "name": "servizi_registrar_id_fornitori_id_fk",
+          "tableFrom": "servizi",
+          "tableTo": "fornitori",
+          "columnsFrom": [
+            "registrar_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tentativi_accesso": {
+      "name": "tentativi_accesso",
+      "schema": "",
+      "columns": {
+        "chi": {
+          "name": "chi",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "quanti": {
+          "name": "quanti",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scade": {
+          "name": "scade",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.ciclo": {
+      "name": "ciclo",
+      "schema": "public",
+      "values": [
+        "mensile",
+        "trimestrale",
+        "semestrale",
+        "annuale",
+        "biennale",
+        "triennale",
+        "una_tantum"
+      ]
+    },
+    "public.fonte": {
+      "name": "fonte",
+      "schema": "public",
+      "values": [
+        "fattura",
+        "server",
+        "pubblica",
+        "manuale"
+      ]
+    },
+    "public.stato_server": {
+      "name": "stato_server",
+      "schema": "public",
+      "values": [
+        "attivo",
+        "in_dismissione",
+        "dismesso"
+      ]
+    },
+    "public.stato_servizio": {
+      "name": "stato_servizio",
+      "schema": "public",
+      "values": [
+        "attivo",
+        "da_rinnovare",
+        "scaduto",
+        "disdetto"
+      ]
+    },
+    "public.tipo_server": {
+      "name": "tipo_server",
+      "schema": "public",
+      "values": [
+        "dedicato",
+        "vps",
+        "condiviso",
+        "cloud",
+        "altro"
+      ]
+    },
+    "public.tipo_servizio": {
+      "name": "tipo_servizio",
+      "schema": "public",
+      "values": [
+        "dominio",
+        "hosting",
+        "email",
+        "ssl",
+        "backup",
+        "manutenzione",
+        "licenza",
+        "dns",
+        "altro"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

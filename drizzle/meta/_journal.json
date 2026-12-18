@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797074005668,
+      "tag": "0000_iniziale",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797083942546,
+      "tag": "0001_campi_gestione",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797160761603,
+      "tag": "0002_pacchetti_ore",
+      "breakpoints": true
+    }
+  ]
+}
