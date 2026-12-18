@@ -1,6 +1,6 @@
 # Hosting tracker
 
-I look after websites, domains and servers for my clients. Some I invoice, some they pay for themselves, some are paid by me and forgotten by everyone. This is the app I built to keep track of it. It tells me what to invoice now, what is about to expire and who pays for it, and how many hours are left in the packages I sold.
+I look after websites, domains and servers for my clients. Some I invoice, some the client pays directly, some I pay up front and charge later, and it is easy to lose track of which is which. I built this app to keep it all in one place: what to invoice now, what is about to expire and who pays for it, how many hours are left in the packages I sold.
 
 This repository is the public version: the app I use, with an invented agency inside instead of my clients.
 
@@ -10,7 +10,7 @@ The interface, the code and its comments are in Italian, because the app is for 
 
 ## Try it
 
-You need Node 20.19 or later. No account, no database, no configuration.
+There is no online demo: it runs on your machine. You need Node 20.19 or later, and no account, database or configuration.
 
 ```
 npm install
@@ -23,14 +23,14 @@ Open http://localhost:3000. You can change anything: the data lives in memory an
 npm test             # rules, import and demo, on a real Postgres in memory
 npm run lint
 npm run typecheck
-npm run build && npm start    # the read-only version, as it would be online
+npm run build
 ```
 
 ## How it works
 
 Next.js (App Router, server components and server actions), Postgres with Drizzle, plain CSS with a little Tailwind.
 
-- `src/lib` has the rules: dates, deadlines, amounts, hours. They are plain functions that never touch the database.
+- `src/lib` has the rules for dates, deadlines, amounts and hours, as plain functions that never touch the database. The login is there too.
 - `src/lib/fic` imports clients and invoices and works out the recurring services from the invoice lines.
 - `src/db` has the schema and the queries, `src/actions` the writes, `src/app` the pages.
 - `src/demo` has the invented agency.
@@ -43,26 +43,26 @@ Next.js (App Router, server components and server actions), Postgres with Drizzl
 
 **Imported data is a proposal.** Invoices say what I charge, not where a site is hosted or who pays the registrar. Services found in the invoices go into a queue, with a suggested answer and the reason for it. Until I confirm one, each import can rewrite it. After that, an import can only move its dates forward and fill in answers I left empty.
 
-**Migrations refuse to delete data.** They run by themselves before each deploy, all in one transaction. If one drops a table or a column, or deletes rows, [the script](scripts/migra.mjs) stops the deploy until I allow it by hand.
+**Migrations refuse to delete data.** They are meant to run by themselves before each release, with nobody watching, all in one transaction. If one drops a table or a column, or deletes rows, [the script](scripts/migra.mjs) stops with an error until I allow it by hand.
 
 **No passwords in the database.** For each server or service the app keeps only the name of the entry in my password manager, and the field rejects text that looks like a key. My own login is a scrypt hash in an environment variable.
 
-**The demo is the app, not a copy of it.** Without `DATABASE_URL` the app starts [PGlite](https://pglite.dev) (Postgres compiled to WebAssembly) inside its own process, runs the same migrations and fills it through the same import, reading from [an invented source](src/demo/fonte.ts) that replaces the real one behind a [two-method interface](src/lib/fic/fonte.ts). Every invented date is a number of days from today, so there is always something due next week. That one condition also turns the login off, so a real database can never be left open by mistake.
+**The demo is the app, not a copy of it.** In development, without `DATABASE_URL`, the app starts [PGlite](https://pglite.dev) (Postgres compiled to WebAssembly) inside its own process, runs the same migrations and fills it through the same import, reading from [an invented source](src/demo/fonte.ts) that replaces the real one behind a [two-method interface](src/lib/fic/fonte.ts). Every invented date is a number of days from today, so there is always something due next week.
 
-**Online, Postgres says no.** In a production build visitors share the same demo, so after filling it the app makes the database read-only. The check is in one place and covers every action, including those I will add later and forget to protect.
+**The demo cannot end up on a real server.** It has no login, so it starts only in development and only without `DATABASE_URL`: [one function](src/lib/modalita.ts) decides. A production server where that variable is missing shows a login that lets nobody in. Without this rule it would look fine, accept my data and lose it at the first restart.
 
 ![An hours package: what was sold, what was done, what is left](docs/pacchetto-ore.png)
 
 ## Use it with a real database
 
-Copy `.env.example` to `.env.local` and set `DATABASE_URL` (any Postgres, or Neon). `npm run password` gives you the value for `APP_PASSWORD_HASH`. Then `npm run db:migrate` and start it: the demo data is gone and the login is on. You would have to write your own source for the invoices: my real one reads from another private service of mine, and is not here.
+Copy `.env.example` to `.env.local` and set `DATABASE_URL` (any Postgres, or Neon). `npm run password` gives you the value for `APP_PASSWORD_HASH`. `APP_SECRET` is any long random text. Then run `npm run db:migrate`, `npm run build` and `npm start`: the demo data is gone and the login is on. You would have to write your own source for the invoices: my real one reads from another private service of mine, and is not here.
 
 ## Limits
 
 - It has one user. There are no roles and no accounts.
 - On Neon queries go over HTTP, one at a time, without transactions. An import that stops halfway is fixed by running it again, which adds no duplicates, but it is not all or nothing.
 - The migration check looks for `DROP`, `TRUNCATE` and `DELETE` in the SQL. It does not understand an `UPDATE` that overwrites a column: I still have to read what I run.
-- The demo keeps a whole Postgres in memory: the server process took about 700 MB on my machine.
+- The demo keeps a whole Postgres in memory: after opening every page, `npm run dev` was using about 1.2 GB on my machine.
 - Reading services from invoice lines relies on the words I use in my invoices. Yours would need other rules, in [`ricava.ts`](src/lib/fic/ricava.ts).
 
 ## License
